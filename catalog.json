@@ -1,0 +1,406 @@
+[
+  {
+    "id": "mudra",
+    "category": 1,
+    "credit": true,
+    "area": "any",
+    "name": "PM Mudra Yojana · PMMY",
+    "url": "https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy",
+    "keywords": "small business msme ముద్రా బిజినెస్ లోన్ ఎంఎస్ఎంఈ ముద్ర యోజన",
+    "en": [
+      "Mudra loans",
+      "PM Mudra Yojana · PMMY",
+      "Business loan",
+      "Credit for micro businesses such as shops, workshops and service providers.",
+      "Bring a cost estimate for starting or expanding your business to a participating lender."
+    ],
+    "te": [
+      "ముద్ర యోజన",
+      "PM Mudra Yojana · PMMY",
+      "వ్యాపార రుణం",
+      "చిన్న దుకాణం, తయారీ లేదా సేవా వ్యాపారం కోసం రుణం.",
+      "సూక్ష్మ వ్యాపారం ప్రారంభించే లేదా నడిపే వారు వ్యాపార ఖర్చుల అంచనాతో బ్యాంకులో ముద్ర రుణం గురించి అడగండి."
+    ]
+  },
+  {
+    "id": "shg",
+    "category": 2,
+    "credit": true,
+    "area": "rural",
+    "name": "DAY-NRLM · SHG Bank Linkage",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285236&lang=1&reg=3",
+    "keywords": "dwcra dwakra drakra డ్వాక్రా డ్రాక్రా డ్వాక్ర మహిళలు women లోన్ మహిళా సంఘాలకు బ్యాంకు రుణాలు",
+    "en": [
+      "Women’s self-help group loans",
+      "DAY-NRLM · SHG Bank Linkage",
+      "Group loan",
+      "Rural women’s self-help groups can access bank credit for income-generating activities.",
+      "Ask your village federation whether your DWCRA group qualifies. Bring group savings and meeting records to the bank."
+    ],
+    "te": [
+      "మహిళా సంఘాలకు బ్యాంకు రుణాలు",
+      "DAY-NRLM · SHG Bank Linkage",
+      "సంఘ రుణం",
+      "గ్రామీణ మహిళా స్వయం సహాయక సంఘాలకు జీవనోపాధి కోసం బ్యాంకు రుణ సదుపాయం.",
+      "డ్వాక్రా సంఘంలో ఉంటే మీ సంఘం ఈ కార్యక్రమం పరిధిలో ఉందో గ్రామ సమాఖ్యలో తెలుసుకోండి. సంఘం పొదుపు, సమావేశాల రికార్డులతో బ్యాంకును సంప్రదించండి."
+    ]
+  },
+  {
+    "id": "kisan",
+    "category": 3,
+    "credit": false,
+    "area": "any",
+    "name": "PM-KISAN Samman Nidhi",
+    "url": "https://www.pmkisan.gov.in/",
+    "keywords": "farmer agriculture కిషాన్ రైతులు వ్యవసాయం పీఎం కిసాన్",
+    "en": [
+      "PM-KISAN",
+      "PM-KISAN Samman Nidhi",
+      "Income support",
+      "Eligible landholding farmer families receive payments in instalments.",
+      "Check land records and exclusions. Use New Farmer Registration or Know Your Status on the portal."
+    ],
+    "te": [
+      "పీఎం కిసాన్",
+      "PM-KISAN Samman Nidhi",
+      "ఆర్థిక సాయం",
+      "అర్హత ఉన్న భూయజమాని రైతు కుటుంబాలకు విడతలుగా నగదు సాయం.",
+      "భూమి రికార్డులు, మినహాయింపు నిబంధనలు పరిశీలించండి. పోర్టల్‌లో New Farmer Registration ద్వారా నమోదు లేదా Know Your Status ద్వారా స్థితి చూడండి."
+    ]
+  },
+  {
+    "id": "pmegp",
+    "category": 1,
+    "credit": true,
+    "area": "any",
+    "name": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/",
+    "keywords": "msme business subsidy లోన్ ఉపాధి కొత్త వ్యాపారానికి సబ్సిడీ",
+    "en": [
+      "Subsidy for new businesses",
+      "PMEGP",
+      "Loan + subsidy",
+      "A bank-linked subsidy helps people start micro manufacturing or service businesses.",
+      "Prepare a project report. Check the KVIC portal for application dates and your required contribution."
+    ],
+    "te": [
+      "కొత్త వ్యాపారానికి సబ్సిడీ",
+      "PMEGP",
+      "రుణం + సబ్సిడీ",
+      "కొత్త సూక్ష్మ పరిశ్రమ లేదా సేవా సంస్థ ఏర్పాటు కోసం బ్యాంకు రుణంతో అనుసంధానించిన సబ్సిడీ.",
+      "కొత్త యూనిట్ కోసం ప్రాజెక్టు నివేదిక సిద్ధం చేయండి. KVIC పోర్టల్‌లో ప్రస్తుత దరఖాస్తు అవకాశం, సొంత పెట్టుబడి నిబంధనలు చూడండి."
+    ],
+    "tags": [
+      "subsidy"
+    ]
+  },
+  {
+    "id": "mcgs",
+    "category": 1,
+    "credit": true,
+    "area": "any",
+    "name": "MCGS-MSME",
+    "url": "https://www.ncgtc.in/content/products/0/20260330/Operational_Guidelines_Mutual_Credit_Guarantee_Scheme_for_MSMEs_Modified_2402026_078178750f.pdf",
+    "keywords": "large big business పెద్ద బిజినెస్ ఎంఎస్ఎంఈ లోన్ యంత్రాల కొనుగోలుకు రుణ హామీ",
+    "en": [
+      "MSME machinery loans",
+      "MCGS-MSME",
+      "Credit guarantee",
+      "A guarantee for lenders offering larger term loans to eligible MSMEs for machinery or equipment.",
+      "Bring Udyam registration details and equipment quotes to your bank. You must repay the loan."
+    ],
+    "te": [
+      "యంత్రాల కొనుగోలుకు రుణ హామీ",
+      "MCGS-MSME",
+      "బ్యాంకుకు హామీ",
+      "పెద్ద మొత్తంలో యంత్రాలు లేదా పరికరాలు కొనాలనుకునే అర్హమైన MSMEల టర్మ్ రుణాలకు హామీ సదుపాయం.",
+      "ఉద్యమ్ నమోదు వివరాలు, యంత్రాల కొటేషన్లతో బ్యాంకును సంప్రదించండి. హామీ రుణదాతకు వర్తిస్తుంది. మీరు రుణం తిరిగి చెల్లించాలి."
+    ]
+  },
+  {
+    "id": "cgtmse",
+    "category": 1,
+    "credit": true,
+    "area": "any",
+    "name": "CGTMSE",
+    "url": "https://www.cgtmse.in/",
+    "keywords": "msme small business లోన్ చిన్న పరిశ్రమలకు రుణ హామీ",
+    "en": [
+      "Credit for micro and small businesses",
+      "CGTMSE",
+      "Credit guarantee",
+      "Lenders can obtain guarantees for eligible loans to micro and small enterprises.",
+      "Ask your bank whether your loan qualifies. The lender applies for CGTMSE coverage."
+    ],
+    "te": [
+      "చిన్న పరిశ్రమలకు రుణ హామీ",
+      "CGTMSE",
+      "బ్యాంకుకు హామీ",
+      "సూక్ష్మ, చిన్న సంస్థలకు రుణాలిచ్చే ఆర్థిక సంస్థలకు హామీ సదుపాయం.",
+      "మీ రుణానికి CGTMSE హామీ వర్తిస్తుందో సభ్య బ్యాంకులో అడగండి. బ్యాంకే హామీకి దరఖాస్తు చేస్తుంది."
+    ]
+  },
+  {
+    "id": "kcc",
+    "category": 3,
+    "credit": true,
+    "area": "any",
+    "name": "Kisan Credit Card · KCC",
+    "url": "https://rules.myscheme.gov.in/en/check-eligibility/kcc",
+    "keywords": "crop loan farmer రైతులు లోన్ కిసాన్ క్రెడిట్ కార్డు",
+    "en": [
+      "Kisan Credit Card",
+      "Kisan Credit Card · KCC",
+      "Farm loan",
+      "Farmers can borrow for crop expenses such as seeds and fertiliser.",
+      "Ask your bank for a KCC application. Bring cultivation details. Tenant farmers can ask which documents they need."
+    ],
+    "te": [
+      "కిసాన్ క్రెడిట్ కార్డు",
+      "Kisan Credit Card · KCC",
+      "వ్యవసాయ రుణం",
+      "విత్తనాలు, ఎరువులు వంటి పంట ఖర్చులకు రైతులకు రుణ సదుపాయం.",
+      "సాగు వివరాలతో మీ బ్యాంకు శాఖలో KCC దరఖాస్తు అడగండి. కౌలు రైతులు కూడా తమకు అవసరమైన పత్రాల గురించి తెలుసుకోవచ్చు."
+    ]
+  },
+  {
+    "id": "water",
+    "category": 4,
+    "credit": false,
+    "area": "rural",
+    "name": "Jal Jeevan Mission",
+    "url": "https://jaljeevanmission.gov.in/",
+    "keywords": "water tap వాటర్ నీరు నీటి నల్లా జల్ జీవన్ మిషన్",
+    "en": [
+      "Rural tap water connections",
+      "Jal Jeevan Mission",
+      "Drinking water",
+      "Jal Jeevan Mission helps rural households access drinking water through taps.",
+      "Contact your Gram Panchayat or village water committee if your home has no tap connection."
+    ],
+    "te": [
+      "జల్ జీవన్ మిషన్",
+      "Jal Jeevan Mission",
+      "తాగునీటి సేవ",
+      "గ్రామీణ ఇళ్లకు కుళాయి ద్వారా తాగునీరు అందించే కార్యక్రమం.",
+      "మీ ఇంటికి కనెక్షన్ లేకపోతే గ్రామ పంచాయతీ లేదా గ్రామ నీటి కమిటీని సంప్రదించండి."
+    ]
+  },
+  {
+    "id": "housing",
+    "category": 5,
+    "credit": true,
+    "area": "urban",
+    "name": "PMAY Urban 2.0",
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf",
+    "keywords": "house housing ఇల్లు ఇళ్ల గృహం ప్రధానమంత్రి ఆవాస్ యోజన",
+    "en": [
+      "Urban housing assistance",
+      "PMAY Urban 2.0",
+      "4% interest subsidy",
+      "PMAY-U 2.0 interest subsidy applies to the first ₹8 lakh for up to 12 years. Limits include ₹9 lakh household income, ₹25 lakh loan and ₹35 lakh property value.",
+      "Ask your municipality to check eligibility based on family income, ownership of a permanent home and prior housing assistance."
+    ],
+    "te": [
+      "ప్రధానమంత్రి ఆవాస్ యోజన",
+      "PMAY Urban 2.0",
+      "4% వడ్డీ రాయితీ",
+      "మొదటి ₹8 లక్షలపై గరిష్ఠంగా 12 సంవత్సరాలు రాయితీ. కుటుంబ ఆదాయం ₹9 లక్షలు, రుణం ₹25 లక్షలు, ఇంటి విలువ ₹35 లక్షలకు మించకూడదు.",
+      "కుటుంబ ఆదాయం, పక్కా ఇంటి యాజమాన్యం, గతంలో పొందిన గృహ సహాయం ఆధారంగా అర్హతను మున్సిపాలిటీలో తనిఖీ చేయించుకోండి."
+    ],
+    "tags": [
+      "subsidy"
+    ]
+  },
+  {
+    "id": "saranya",
+    "category": 1,
+    "area": "any",
+    "credit": true,
+    "state": "Kerala",
+    "tags": [
+      "zero",
+      "subsidy"
+    ],
+    "url": "https://employment.kerala.gov.in/en/saranya/",
+    "en": [
+      "Saranya",
+      "Kerala Employment Department",
+      "0% • Up to ₹50,000",
+      "Interest-free self-employment loan for eligible women, including widows and deserted women. A 50% subsidy is capped at ₹25,000.",
+      "Ask your Employment Exchange to check registration, category, age and income rules. The 0% figure covers the base loan only."
+    ],
+    "te": [
+      "శరణ్య",
+      "కేరళ ఉపాధి శాఖ",
+      "0% • ₹50,000 వరకు",
+      "వితంతువులు, భర్త వదిలేసిన మహిళలు తదితర అర్హులకు స్వయం ఉపాధి రుణం. 50% సబ్సిడీ గరిష్ఠంగా ₹25,000.",
+      "ఉపాధి కార్యాలయంలో నమోదు, వయసు, ఆదాయ నిబంధనలు తెలుసుకోండి. వడ్డీ మినహాయింపు ప్రాథమిక రుణానికి మాత్రమే."
+    ],
+    "name": "Saranya",
+    "keywords": "business women"
+  },
+  {
+    "id": "goa",
+    "category": 6,
+    "area": "any",
+    "credit": true,
+    "state": "Goa",
+    "tags": [
+      "zero"
+    ],
+    "url": "https://www.gedc.goa.gov.in/node/23",
+    "en": [
+      "Interest Free Education Loan",
+      "Goa Education Development Corporation",
+      "0% • Education",
+      "Eligible students from Goa can borrow for approved degree or diploma courses in India or abroad. The principal must be repaid.",
+      "Check the current application window, residency, income and course rules with GEDC. Review repayment deadlines and late charges."
+    ],
+    "te": [
+      "వడ్డీ లేని విద్యా రుణం",
+      "గోవా విద్యాభివృద్ధి సంస్థ",
+      "0% • విద్య",
+      "గోవాకు చెందిన అర్హులైన విద్యార్థులకు దేశంలో లేదా విదేశాల్లో గుర్తింపు పొందిన డిగ్రీ, డిప్లొమా కోర్సులకు రుణం. అసలు చెల్లించాలి.",
+      "దరఖాస్తు గడువు, నివాసం, ఆదాయం, కోర్సు అర్హత, ఆలస్య రుసుముల వివరాలు GEDC వద్ద చూడండి."
+    ],
+    "name": "Interest Free Education Loan",
+    "keywords": ""
+  },
+  {
+    "id": "kaivalya",
+    "category": 1,
+    "area": "any",
+    "credit": true,
+    "state": "Kerala",
+    "tags": [
+      "zero"
+    ],
+    "url": "https://employment.kerala.gov.in/en/kaivalya/",
+    "en": [
+      "Kaivalya",
+      "Kerala Employment Department",
+      "0% • Up to ₹50,000",
+      "Interest-free self-employment loans for eligible people with disabilities. Annual family income must be ₹2 lakh or less.",
+      "Contact the Employment Exchange to confirm disability certification, registration and project requirements."
+    ],
+    "te": [
+      "కైవల్య",
+      "కేరళ ఉపాధి శాఖ",
+      "0% • ₹50,000 వరకు",
+      "అర్హులైన దివ్యాంగులకు వడ్డీ లేని స్వయం ఉపాధి రుణం. కుటుంబ వార్షిక ఆదాయం ₹2 లక్షలకు మించకూడదు.",
+      "వైకల్య ధ్రువపత్రం, నమోదు, ప్రాజెక్టు వివరాలకు ఉపాధి కార్యాలయాన్ని సంప్రదించండి."
+    ],
+    "name": "Kaivalya",
+    "keywords": "business disability"
+  },
+  {
+    "id": "shakti",
+    "category": 2,
+    "area": "any",
+    "credit": true,
+    "state": "Odisha",
+    "tags": [
+      "conditional",
+      "subsidy"
+    ],
+    "url": "https://missionshakti.odisha.gov.in/en/programme/mission-shakti-loan-state-interest-subvention",
+    "en": [
+      "Mission Shakti Loan",
+      "Women’s self-help groups",
+      "Effective 0% • Conditional",
+      "State interest support can bring eligible SHG bank loans to 0% with timely repayment. The bank may charge interest before adjustment.",
+      "Ask your group’s bank for the current loan ceiling, repayment schedule and subsidy credit process. The department page includes older limits."
+    ],
+    "te": [
+      "మిషన్ శక్తి రుణం",
+      "మహిళా స్వయం సహాయక సంఘాలు",
+      "సకాలంలో చెల్లిస్తే 0%",
+      "అర్హత ఉన్న సంఘాలు సమయానికి చెల్లిస్తే రాష్ట్ర రాయితీతో వడ్డీ 0% కావచ్చు. బ్యాంకు మొదట వడ్డీ వసూలు చేయవచ్చు.",
+      "ప్రస్తుత పరిమితి, చెల్లింపు గడువు, రాయితీ జమ విధానం బ్యాంకులో తెలుసుకోండి. వెబ్‌సైట్‌లో పాత పరిమితులు ఉన్నాయి."
+    ],
+    "name": "Mission Shakti Loan",
+    "keywords": "shg dwcra"
+  },
+  {
+    "id": "tn",
+    "category": 7,
+    "area": "any",
+    "credit": true,
+    "state": "Tamil Nadu",
+    "tags": [
+      "conditional"
+    ],
+    "url": "https://rcs.tn.gov.in/uploads/page_content/13/01/CO-OPERATION%20PN%20Eng.pdf",
+    "en": [
+      "Co-operative disability loans",
+      "Tamil Nadu co-operative credit institutions",
+      "0% • Prompt repayment",
+      "Eligible borrowers with disabilities pay no interest when they repay qualifying co-operative loans on time.",
+      "Confirm current availability, disability documents and due dates with your local co-operative credit society before borrowing."
+    ],
+    "te": [
+      "దివ్యాంగులకు సహకార రుణాలు",
+      "తమిళనాడు సహకార సంస్థలు",
+      "సకాలంలో చెల్లిస్తే 0%",
+      "అర్హులైన దివ్యాంగులు నిర్ణీత గడువులో సహకార రుణం చెల్లిస్తే వడ్డీ ఉండదు.",
+      "ప్రస్తుత లభ్యత, అవసరమైన ధ్రువపత్రాలు, గడువు గురించి స్థానిక సహకార సంఘాన్ని అడగండి."
+    ],
+    "name": "Co-operative disability loans",
+    "keywords": ""
+  },
+  {
+    "id": "svanidhi",
+    "category": 1,
+    "area": "any",
+    "credit": true,
+    "state": "Central",
+    "tags": [
+      "subsidy"
+    ],
+    "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2267102&lang=2&reg=48",
+    "en": [
+      "PM SVANidhi",
+      "Street vendor working capital",
+      "7% annual interest subsidy",
+      "Eligible street vendors can access successive loans of ₹15,000, ₹25,000 and ₹50,000. Timely or early repayment earns the subsidy.",
+      "Ask your local body or lender about vendor identification and the next loan cycle. Check the bank rate separately. Interest may remain payable."
+    ],
+    "te": [
+      "పీఎం స్వనిధి",
+      "వీధి వ్యాపారులకు పెట్టుబడి",
+      "ఏటా 7% వడ్డీ రాయితీ",
+      "అర్హులైన వీధి వ్యాపారులకు వరుసగా ₹15,000, ₹25,000, ₹50,000 రుణాలు. సమయానికి లేదా ముందే చెల్లిస్తే రాయితీ.",
+      "గుర్తింపు, తదుపరి రుణం గురించి స్థానిక సంస్థను అడగండి. బ్యాంకు రేటును బట్టి ఇంకా వడ్డీ చెల్లించాల్సి రావచ్చు."
+    ],
+    "name": "PM SVANidhi",
+    "keywords": "business"
+  },
+  {
+    "id": "csis",
+    "category": 6,
+    "area": "any",
+    "credit": true,
+    "state": "Central",
+    "tags": [
+      "subsidy"
+    ],
+    "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/pncftis2.pdf",
+    "en": [
+      "PM-USP CSIS",
+      "Education loan interest support",
+      "Full subsidy • Moratorium only",
+      "For eligible technical or professional courses in India, qualifying interest is covered during the moratorium. Annual family income limit is ₹4.5 lakh.",
+      "Ask your education lender to verify the institution, eligible amount and income certificate. You pay interest after the moratorium."
+    ],
+    "te": [
+      "పీఎం యూఎస్పీ సీఎస్ఐఎస్",
+      "విద్యా రుణ వడ్డీ సహాయం",
+      "మారటోరియంలో పూర్తి రాయితీ",
+      "దేశంలో అర్హత ఉన్న సాంకేతిక లేదా వృత్తి కోర్సులకు మారటోరియంలో అర్హమైన వడ్డీ చెల్లిస్తారు. కుటుంబ వార్షిక ఆదాయ పరిమితి ₹4.5 లక్షలు.",
+      "సంస్థ, రుణ పరిమితి, ఆదాయ ధ్రువపత్రం గురించి బ్యాంకును అడగండి. మారటోరియం తర్వాత మీరు వడ్డీ చెల్లించాలి."
+    ],
+    "name": "PM-USP CSIS",
+    "keywords": ""
+  }
+]
