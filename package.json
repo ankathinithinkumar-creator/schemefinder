@@ -1,0 +1,16 @@
+{
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "esbuild App.jsx --bundle --minify --outfile=bundle.js",
+    "start": "npm run build && node server.cjs",
+    "test": "npm run build && playwright test"
+  }
+}
