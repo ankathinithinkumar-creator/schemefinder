@@ -6,7 +6,7 @@ const genderLabels=['All genders','Male','Female','Transgender']
 const ageLabels=['All ages','0–17','18–25','26–35','36–45','46–60','60+']
 const ageRanges=[[null,null],[0,17],[18,25],[26,35],[36,45],[46,60],[60,100]]
 
-function Dashboard(){
+function Dashboard({token}){
   const [te,setTe]=useState(document.documentElement.lang==="te")
   const [rows,setRows]=useState(null)
   const [failed,setFailed]=useState(false)
@@ -167,7 +167,7 @@ function matches(row,query,area,support){
     </div>
     <div id="list">
       {source==='official'?!officialLoading&&!officialFailed&&!officialRows.length&&t('No matches. Clear filters or try another search.','పథకాలు కనిపించలేదు. మళ్లీ ప్రయత్నించండి.'):rows&&!results.length&&t('No matches. Clear filters or try another search.','పథకాలు కనిపించలేదు. మళ్లీ ప్రయత్నించండి.')}
-      {results.map(row=><Card key={row.id} row={row} t={t}/>)}
+      {results.map(row=><Card key={row.id} row={row} t={t} token={token}/>)}
     </div>
     {source==='official'&&pageCount>1&&<div className="pagination">
       <button disabled={officialPage===0} onClick={()=>setOfficialPage(officialPage-1)}>{t('← Previous','← ముందు')}</button>
@@ -216,7 +216,7 @@ function App(){
   if(flow==='login')return <LoginPage onLogin={login}/>
   if(flow==='purpose')return <PurposePage token={token} onPurpose={purpose}/>
   if(flow==='general')return <GeneralPurposePage onContinue={continueToDashboard}/>
-  return <Dashboard/>
+  return <Dashboard token={token}/>
 }
 
 function LoginPage({onLogin}) {
@@ -363,15 +363,16 @@ function youtubeLink(row){
   return 'https://www.youtube.com/results?search_query='+query
 }
 
-function Card({row,t}){
+function Card({row,t,token}){
   const [name,short,type,description,next]=row[t('en','te')]
+  const [applicationOpen,setApplicationOpen]=useState(false)
   const state=row.state||'Central'
   const place={Central:'కేంద్రం',Goa:'గోవా',Kerala:'కేరళ',Odisha:'ఒడిశా','Tamil Nadu':'తమిళనాడు'}
   return <article className={row.tags?.[0]||'regular'}>
     <div className="line"><small>{type}</small></div>
     <div className="place">{state==='Central'?t('Central scheme','కేంద్ర పథకం'):t(state,place[state]||state)+t(' only',' మాత్రమే')}</div>
     <h3>{name}</h3><span>{short}</span><p>{description}</p>
-    <details><summary>{t('How to get started','ఎలా పొందాలి?')}</summary>
+    <details><summary>{t('How to apply and billing','దరఖాస్తు ఎలా చేయాలి, ఖర్చులు')}</summary>
       <p className="first-action">{t('First action','మొదటి దశ')}: {next}</p>
       <ol className="apply-steps">
         <li><strong>{t('Check eligibility','అర్హత చూడండి')}</strong><br/>{t('Read the official eligibility rules for age, income, residence, category and other conditions. Do not rely only on a summary.','వయసు, ఆదాయం, నివాసం, వర్గం వంటి అధికారిక అర్హత నియమాలు చదవండి. సంక్షిప్త సమాచారం మీద మాత్రమే ఆధారపడకండి.')}</li>
@@ -380,12 +381,76 @@ function Card({row,t}){
         <li><strong>{t('Submit and keep proof','సమర్పించి రుజువు భద్రపరచుకోండి')}</strong><br/>{t('Complete every field, upload readable copies, review before submission and save the acknowledgement number or receipt.','అన్ని వివరాలు పూర్తి చేసి, చదవగల ప్రతులను అప్లోడ్ చేసి, సమర్పణకు ముందు పరిశీలించి అంగీకార సంఖ్య లేదా రసీదు భద్రపరచుకోండి.')}</li>
         <li><strong>{t('Track the status','స్థితి చూడండి')}</strong><br/>{t('Use the official status link or contact the named office. Keep your application number and documents ready for follow-up.','అధికారిక స్థితి లింక్ ఉపయోగించండి లేదా చెప్పిన కార్యాలయాన్ని సంప్రదించండి. తదుపరి సంప్రదింపుకు దరఖాస్తు సంఖ్య, పత్రాలు సిద్ధంగా ఉంచుకోండి.')}</li>
       </ol>
+      <h4>{t('Fees and billing','రుసుములు, చెల్లింపులు')}</h4>
+      <p>{row.credit?t('Interest, processing fees, late charges and repayment terms are set by the bank or lender. The directory does not show a verified current rate. Confirm the lender’s written schedule before accepting a loan.','వడ్డీ, ప్రక్రియ రుసుము, ఆలస్య రుసుము, చెల్లింపు నిబంధనలు బ్యాంకు లేదా రుణదాత నిర్ణయిస్తారు. ఇక్కడ ప్రస్తుత వడ్డీ రేటు నిర్ధారించబడలేదు. రుణం తీసుకునే ముందు బ్యాంకు లిఖిత షెడ్యూల్ చూడండి.'):t('No application fee is shown in this directory. The official provider may have document, service or beneficiary charges. Confirm the current fee on the official page before submitting.','ఈ డైరెక్టరీలో దరఖాస్తు రుసుము చూపబడలేదు. అధికారిక సంస్థ పత్రం, సేవ లేదా लाभార్థి రుసుము తీసుకోవచ్చు. సమర్పణకు ముందు అధికారిక పేజీలో ప్రస్తుత రుసుము చూడండి.')}</p>
+      <h4>{t('Eligible banks','అర్హత ఉన్న బ్యాంకులు')}</h4>
+      <p>{row.credit?t('Bank eligibility is decided by the lender and the scheme rules. Participating banks can include scheduled commercial banks, regional rural banks, cooperative banks or other authorised lenders. Use the official lender list and ask the bank to confirm your eligibility.','బ్యాంకు అర్హతను రుణదాత మరియు పథక నియమాలు నిర్ణయిస్తాయి. భాగస్వామ్య బ్యాంకుల్లో వాణిజ్య బ్యాంకులు, ప్రాంతీయ గ్రామీణ బ్యాంకులు, సహకార బ్యాంకులు లేదా ఇతర అధీకృత రుణదాతలు ఉండవచ్చు. అధికారిక బ్యాంకు జాబితా చూడండి, అర్హత బ్యాంకును అడగండి.'):t('This scheme does not require a bank for the listed application channel. If a bank account is required for benefits, use the account named by the official provider.','ఈ పథకానికి చూపించిన దరఖాస్తు మార్గానికి బ్యాంకు అవసరం లేదు. ప్రయోజనాలకు బ్యాంకు ఖాతా అవసరమైతే అధికారిక సంస్థ చెప్పిన ఖాతా ఉపయోగించండి.')}</p>
       <a href={row.url} target="_blank" rel="noopener">{t('Official information','అధికారిక సమాచారం')} {row.url.endsWith('.pdf')?'(PDF) ':''}↗</a>
     </details>
+    <button className="application-button" onClick={()=>setApplicationOpen(true)}>{t('Start on-site application request','ఈ సైట్‌లో దరఖాస్తు అభ్యర్థన ప్రారంభించండి')}</button>
+    {applicationOpen&&<ApplicationForm row={row} token={token} t={t} close={()=>setApplicationOpen(false)}/>}
     <a className="video" href={youtubeLink(row)} target="_blank" rel="noopener noreferrer" aria-label={name+' — '+t('Watch on YouTube','YouTubeలో చూడండి')}>
       <i aria-hidden="true">▶</i>{t('Watch on YouTube','YouTubeలో చూడండి')} ↗
     </a>
   </article>
+}
+
+function ApplicationForm({row,token,t,close}){
+  const [name,setName]=useState('')
+  const [email,setEmail]=useState('')
+  const [phone,setPhone]=useState('')
+  const [state,setState]=useState('')
+  const [district,setDistrict]=useState('')
+  const [bank,setBank]=useState('')
+  const [income,setIncome]=useState('')
+  const [notes,setNotes]=useState('')
+  const [error,setError]=useState('')
+  const [success,setSuccess]=useState('')
+  const [loading,setLoading]=useState(false)
+  async function submit(event){
+    event.preventDefault()
+    setError('')
+    setSuccess('')
+    setLoading(true)
+    try{
+      const response=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({schemeId:row.id,schemeName:row.name,name,email,phone,state,district,bank,income,notes})})
+      const payload=await response.json()
+      if(!response.ok)throw Error(payload.error||t('Unable to save application request','దరఖాస్తు అభ్యర్థనను సేవ్ చేయలేకపోయాము'))
+      setSuccess(t(`Application request saved. Reference: ${payload.reference}. This is not an official government submission.`,`దరఖాస్తు అభ్యర్థన సేవ్ అయ్యింది. రిఫరెన్స్: ${payload.reference}. ఇది అధికారిక ప్రభుత్వ సమర్పణ కాదు.`))
+    }catch(failure){
+      setError(failure.message)
+    }finally{
+      setLoading(false)
+    }
+  }
+  return <div className="application-backdrop" onClick={e=>e.target===e.currentTarget&&close()}>
+    <section className="application-dialog" role="dialog" aria-modal="true" aria-labelledby="application-title">
+      <button className="close-explanation" aria-label={t('Close application form','దరఖాస్తు ఫారమ్ మూసివేయండి')} onClick={close}>×</button>
+      <p className="auth-kicker">{t('On-site application request','ఈ సైట్‌లో దరఖాస్తు అభ్యర్థన')}</p>
+      <h2 id="application-title">{row.name}</h2>
+      <p>{t('This form saves your application request in this app. It is not an official government submission, bank approval or eligibility decision.','ఈ ఫారమ్ దరఖాస్తు అభ్యర్థనను ఈ ఆప్లో సేవ్ చేస్తుంది. ఇది అధికారిక ప్రభుత్వ సమర్పణ, బ్యాంకు అనుమతి లేదా అర్హత నిర్ణయం కాదు.')}</p>
+      <form className="application-form" onSubmit={submit}>
+        <label>{t('Full name','పూర్తి పేరు')}<input value={name} onChange={e=>setName(e.target.value)} required/></label>
+        <label>{t('Email','ఇమెయిల్')}<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>
+        <label>{t('Phone','ఫోన్')}<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} required/></label>
+        <label>{t('State','రాష్ట్రం')}<input value={state} onChange={e=>setState(e.target.value)} required/></label>
+        <label>{t('District','జిల్లా')}<input value={district} onChange={e=>setDistrict(e.target.value)} required/></label>
+        <label>{t('Bank / lender','బ్యాంకు / రుణదాత')}<select value={bank} onChange={e=>setBank(e.target.value)} required>
+          <option value="">{t('Select bank or lender','బ్యాంకు లేదా రుణదాత ఎంచుకోండి')}</option>
+          <option>{t('Not sure — check official lender list','తెలియదు — అధికారిక జాబితా చూడండి')}</option>
+          <option>State Bank of India</option><option>Punjab National Bank</option><option>Bank of Baroda</option>
+          <option>Canara Bank</option><option>Union Bank of India</option><option>Indian Bank</option>
+          <option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option>
+          <option>{t('Regional Rural Bank','ప్రాంతీయ గ్రామీణ బ్యాంకు')}</option><option>{t('Cooperative Bank','సహకార బ్యాంకు')}</option><option>{t('Other authorised lender','ఇతర అధీకృత రుణదాత')}</option>
+        </select></label>
+        <label>{t('Annual household income','వార్షిక కుటుంబ ఆదాయం')}<input type="number" min="0" value={income} onChange={e=>setIncome(e.target.value)} required/></label>
+        <label className="application-wide">{t('Additional details','అదనపు వివరాలు')}<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="3"/></label>
+        {error&&<p className="auth-error application-wide" role="alert">{error}</p>}
+        {success&&<p className="application-success application-wide" role="status">{success}</p>}
+        <button className="application-wide" type="submit" disabled={loading}>{loading?t('Saving…','సేవ్ అవుతోంది…'):t('Save application request','దరఖాస్తు అభ్యర్థన సేవ్ చేయండి')}</button>
+      </form>
+    </section>
+  </div>
 }
 createRoot(document.getElementById('root')).render(<App/>)
 

@@ -34,12 +34,31 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `)
+db.exec(`
+  CREATE TABLE IF NOT EXISTS applications(
+    id INTEGER PRIMARY KEY,
+    reference TEXT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    scheme_id TEXT NOT NULL,
+    scheme_name TEXT NOT NULL,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    state TEXT NOT NULL,
+    district TEXT NOT NULL,
+    bank TEXT NOT NULL,
+    income INTEGER NOT NULL,
+    notes TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+`)
 const findUser=db.prepare('SELECT id,name,email,password_hash,password_salt,purpose FROM users WHERE email=?')
 const insertUser=db.prepare('INSERT INTO users(name,email,password_hash,password_salt) VALUES(?,?,?,?)')
 const updateUser=db.prepare('UPDATE users SET name=?,password_hash=?,password_salt=?,updated_at=CURRENT_TIMESTAMP WHERE email=?')
 const insertSession=db.prepare('INSERT INTO login_sessions(token,user_id) VALUES(?,?)')
 const findSession=db.prepare('SELECT user_id FROM login_sessions WHERE token=?')
 const updatePurpose=db.prepare('UPDATE users SET purpose=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
+const insertApplication=db.prepare('INSERT INTO applications(reference,user_id,scheme_id,scheme_name,name,email,phone,state,district,bank,income,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
 function hashPassword(password,salt){
   return crypto.scryptSync(password,salt,64).toString('base64')
 }
@@ -136,6 +155,40 @@ http.createServer(async(req,res)=>{
       console.error('Purpose save failed:',error.message)
       res.writeHead(500,{'Content-Type':'application/json'})
       return res.end(JSON.stringify({error:'Unable to save visit purpose'}))
+    }
+  }
+  if(req.method==='POST'&&req.url==='/api/applications'){
+    try{
+      const token=(req.headers.authorization||'').replace(/^Bearer\s+/,'')
+      const session=findSession.get(token)
+      if(!session){
+        res.writeHead(401,{'Content-Type':'application/json'})
+        return res.end(JSON.stringify({error:'Login required'}))
+      }
+      const input=await readJson(req)
+      const clean=value=>typeof value==='string'?value.trim().slice(0,500):''
+      const schemeId=clean(input.schemeId)
+      const schemeName=clean(input.schemeName)
+      const name=clean(input.name)
+      const email=clean(input.email).toLowerCase()
+      const phone=clean(input.phone)
+      const state=clean(input.state)
+      const district=clean(input.district)
+      const bank=clean(input.bank)
+      const income=Number(input.income)
+      const notes=clean(input.notes)
+      if(!schemeId||!schemeName||!name||!email.includes('@')||!phone||!state||!district||!bank||!Number.isFinite(income)||income<0){
+        res.writeHead(400,{'Content-Type':'application/json'})
+        return res.end(JSON.stringify({error:'Complete all required application fields'}))
+      }
+      const reference='SF-'+crypto.randomBytes(5).toString('hex').toUpperCase()
+      insertApplication.run(reference,session.user_id,schemeId,schemeName,name,email,phone,state,district,bank,Math.round(income),notes)
+      res.writeHead(200,{'Content-Type':'application/json'})
+      return res.end(JSON.stringify({reference}))
+    }catch(error){
+      console.error('Application save failed:',error.message)
+      res.writeHead(500,{'Content-Type':'application/json'})
+      return res.end(JSON.stringify({error:'Unable to save application request'}))
     }
   }
   if(req.url==='/api/schemes'){
