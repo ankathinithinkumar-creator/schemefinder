@@ -166,14 +166,17 @@ em{display:block;font:28px/42px "Segoe UI Emoji",sans-serif;margin-bottom:6px}
 .application-backdrop{position:fixed;inset:0;z-index:30;background:#123d3880;display:grid;place-items:center;padding:20px}
 .application-dialog{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:28px}
 .application-dialog h2{margin-top:8px}
-.application-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.application-form{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
 .application-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#244c45}
 .application-form input,.application-form select,.application-form textarea{width:100%;padding:11px;border:1px solid #cad9d3;border-radius:8px;font:inherit}
-.application-form button{padding:13px;border:0;border-radius:8px;background:#087846;color:white;font-weight:700}
+.application-form button{width:100%;padding:13px;border:0;border-radius:8px;background:#087846;color:white;font-weight:700}
 .application-wide{grid-column:1/-1}
 .application-success{padding:12px;background:#dff4e9;border-radius:8px;color:#07594e;font-weight:700}
 .apply-steps strong{font-size:15px;color:#173c35}
 @media(max-width:740px){
+.application-dialog{padding:22px 18px}
+.application-form{grid-template-columns:1fr}
+.application-wide{grid-column:auto}
 .auth-page{padding:14px}
 .auth-page-login{width:100%;padding:14px}
 .auth-card{width:100%;max-width:none;padding:26px 20px;border-radius:20px}
